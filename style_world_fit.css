@@ -1,0 +1,865 @@
+@font-face {
+  font-family: "Roboto";
+  src: url("RobotoCondensed-Medium.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM";
+  src: url("DMSans_18pt-Light.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM-ext";
+  src: url("DMSans_18pt-ExtraLight.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/*CORES PADRÃO #ffb042  #ff7402*/
+
+body,
+html {
+  height: 100%;
+  position: relative;
+}
+
+/*CONFIGURANDO O HERO ===========*/
+.hero {
+  position: relative;
+  height: 100vh; /*Para ocupar toda a tela*/
+}
+
+/* div de fundo com filtro grayscale */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url(img/BG_treino.jpeg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+}
+
+.background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(img/BG_treino.jpeg) no-repeat center/cover;
+  filter: brightness(70%); /* escurece */
+  mix-blend-mode: darken; /* atua mais nos claros */
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* gradiente preto transparente em cima da imagem */
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 220, 0) 10%,
+    rgba(0, 0, 0, 230) 95%
+  );
+  pointer-events: none;
+}
+
+#container_nav_Bar {
+  display: flex;
+  justify-content: center;
+}
+
+#navBar {
+  position: relative;
+  width: 99%;
+  margin-top: 10px;
+  height: 50px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  font-family: "DM";
+  font-size: 11pt;
+
+  background: rgba(34, 34, 34, 0.4); /* cor escura semi-transparente */
+  backdrop-filter: blur(10px); /* efeito vidro fosco */
+  -webkit-backdrop-filter: blur(10px); /* suporte para Safari */
+
+  border-radius: 7px;
+
+  /*BOX-SHADOW PRA CASO EU MUDE DE IDEIA E QUEIRA*/
+  border: none; /* retiramos a borda padrão para não “brigar” com o degradê */
+  box-shadow: 0 0 9px rgba(242, 147, 5, 0.694),
+    /* brilho amarelo suave*/ 0 0 8px rgba(240, 152, 25, 0.3); /* brilho laranja mais difuso */
+}
+
+#navBar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  padding: 3px; /* largura da borda */
+  background: linear-gradient(90deg, #ffb042, #ff7402);
+
+  /* máscara: recorta o centro e mantém só a borda */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none; /* não bloqueia cliques */
+}
+
+#navBar a {
+  text-decoration: none;
+  color: aliceblue;
+  padding: 5px 10px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+
+  transition: color 2.5 ease;
+}
+
+#navBar {
+  color: #444;
+}
+
+/*Estilização DROPDOWN =======================================================*/
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -22px;
+  background-color: #ff7402;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  border-radius: 3px;
+  min-width: 180px;
+  z-index: 1000;
+}
+
+/* cada item */
+.dropdown-menu li {
+  padding: 8px 20px;
+}
+
+/*LARGURA DOS LI DAS CIDADES ====================================*/
+#city-1 {
+  width: 40%;
+}
+
+#city-2 {
+  width: 42%;
+}
+
+#city-3 {
+  width: 55%;
+}
+
+#city-4 {
+  width: 48%;
+}
+
+.dropdown-menu li a {
+  color: #fff;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-menu li a:hover {
+  border-bottom: 1px solid #ffbd22;
+  color: #111;
+  transition: 0.2s ease;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/*Estilo LOGIN e CADASTRO ======================================================*/
+#login {
+  border: 2px solid #ff923a;
+  border-radius: 15px;
+
+  transition: 0.2s ease-in;
+}
+
+#login:hover {
+  background-color: #ff7708a3;
+}
+
+#cadastro {
+  border: 2px solid #ffaf40;
+  color: #dedede;
+  border-radius: 15px;
+
+  transition: 0.2s ease-in;
+}
+
+#cadastro:hover {
+  background-color: #ffb0429a;
+}
+
+/*Estilização do TÍTULO ================================================*/
+#title {
+  color: white;
+  display: flex;
+  justify-content: center;
+  font-size: 40pt;
+  font-family: "Roboto";
+}
+
+.yellow {
+  margin-right: 12px;
+  background: linear-gradient(90deg, #f9c018, #f2da05, #fbb621, #f09819);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/*Estilização SUB-TÍTULO =========================================================*/
+#sub_title {
+  font-size: 18pt;
+  color: white;
+  display: flex;
+  justify-content: center;
+  margin-top: 170px;
+  font-family: "DM";
+}
+
+#container-saber-mais {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-saber-mais {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "DM";
+}
+
+.btn-saber-mais a {
+  background: linear-gradient(35deg, #f2da05, #f9c018, #f09819);
+  text-decoration: none;
+  font-size: 12pt;
+  color: #111;
+  padding: 10px;
+  border-radius: 3px;
+  margin: 3px;
+  height: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-us {
+  background-color: #222;
+  text-align: center;
+  height: 580px;
+  padding: 40px 0px;
+}
+
+.about-us h2 {
+  font-size: 28px;
+  color: #ffffff;
+}
+
+.container-cards {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.card-missao,
+.card-about-us,
+.card-foco {
+  background-color: #333333b0;
+  margin: 7px;
+  width: 400px;
+  height: 420px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  box-shadow: 0 0 2px 2px #ff7402;
+}
+
+.card-missao:hover,
+.card-about-us:hover,
+.card-foco:hover {
+  border: inset 2px solid #ff7402;
+  box-shadow: 0 0 12px 1px #ff7402;
+  transition: 0.2s ease;
+}
+/*ANIMAÇÃO DOS CARDS -=--=-=-=-=-----=-=-=-=-=-=--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=*/
+.card-about-us,
+.card-foco,
+.card-missao {
+  position: relative;
+  padding: 10px;
+  text-align: center;
+  color: #ffffff;
+  border-radius: 15px;
+}
+
+.card-missao::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: url("img/img-missao.jpg");
+  background-size: cover;
+  background-position: center;
+
+  /* imagem colorida por padrão */
+  filter: grayscale(40%);
+  transition: filter 0.3s ease;
+  z-index: 0;
+  border-radius: 15px;
+  transition: 0.7s ease;
+}
+
+.card-foco::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: url("img/img-foco.jpeg");
+  background-size: cover;
+  background-position: center;
+
+  /* imagem colorida por padrão */
+  filter: grayscale(40%);
+  transition: filter 0.3s ease;
+  z-index: 0;
+  border-radius: 15px;
+  transition: 0.7s ease;
+}
+
+.card-about-us::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: url("img/img-casal-academia.jpeg");
+  background-size: cover;
+  background-position: center;
+
+  /* imagem colorida por padrão */
+  filter: grayscale(40%);
+  transition: filter 0.7s ease;
+  z-index: 0;
+  border-radius: 15px;
+  transition: 0.7s ease;
+}
+
+.card-about-us::after,
+.card-foco::after,
+.card-missao::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  /* degradê escuro subindo de baixo pra cima */
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 10%,
+    rgba(0, 0, 0, 0) 95%
+  );
+
+  opacity: 0; /* invisível por padrão */
+  transition: opacity 0.7s ease;
+  z-index: 1; /* acima da imagem, mas abaixo do texto */
+  border-radius: 15px;
+}
+
+.card-about-us:hover::before,
+.card-foco:hover::before,
+.card-missao:hover::before {
+  filter: grayscale(90%); /* imagem totalmente preto e branco */
+  transform: scale(102%);
+  transition: 0.3s ease;
+
+  box-shadow: 0 0 7px 3px #ff7402;
+}
+
+.card-about-us:hover::after,
+.card-foco:hover::after,
+.card-missao:hover::after {
+  opacity: 1; /* mostra o degradê escuro */
+  transform: scale(102%);
+  transition: 0.3 ease;
+}
+
+.card-about-us * {
+  position: relative;
+  z-index: 1; /* garante que o texto fique acima da imagem */
+}
+
+.card-foco * {
+  position: relative;
+  z-index: 1; /* garante que o texto fique acima da imagem */
+}
+
+.card-missao * {
+  position: relative;
+  z-index: 1;
+}
+
+.card-missao p,
+.card-about-us p,
+.card-foco p {
+  margin-top: 25px;
+  padding: 2px;
+  font-size: 10pt;
+  font-family: "DM-ext";
+}
+
+.card-missao h4,
+.card-about-us h4,
+.card-foco h4 {
+  margin-top: 10px;
+  font-family: "DM";
+}
+
+/* container interno do conteúdo */
+.card-missao h4,
+.card-about-us h4,
+.card-foco h4,
+.card-missao p,
+.card-about-us p,
+.card-foco p {
+  position: relative;
+  z-index: 2; /* acima da imagem/degradê */
+  margin: 0;
+  transition: all 0.5s ease;
+}
+
+/* título começa fixado na parte de baixo */
+.card-missao h4,
+.card-about-us h4,
+.card-foco h4 {
+  position: absolute;
+  bottom: -25px;
+  transform: translate(-50%, -200%) rotate(-90deg);
+  left: 7%;
+  font-size: 27pt;
+  color: #fff;
+  margin: 0;
+  transition: transform 0.8s ease; /* anima só o transform */
+  z-index: 2;
+}
+
+/* descrição invisível inicialmente */
+.card-missao p,
+.card-about-us p,
+.card-foco p {
+  position: absolute;
+  bottom: -10px; /* começa fora do card */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  opacity: 0;
+  font-size: 11pt;
+  color: #ddd;
+  margin: 0;
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+}
+
+/* no hover → título sobe */
+.card-foco:hover h4 {
+  transform: translate(-50%, -750%) rotate(-90deg);
+}
+.card-about-us:hover h4 {
+  transform: translate(-50%, -715%) rotate(-90deg);
+}
+
+.card-missao:hover h4 {
+  transform: translate(-50%, -795%) rotate(-90deg);
+}
+
+/* no hover → descrição aparece suavemente abaixo do título */
+.card-missao:hover p,
+.card-about-us:hover p,
+.card-foco:hover p {
+  bottom: 20px; /* sobe até ficar visível abaixo do título */
+  opacity: 1;
+}
+
+.card-foco h4 {
+  padding-right: 16px;
+}
+
+.card-missao h4 {
+  padding-right: 37px;
+}
+
+/*ESTILO MODALIDADES --=-==--=-=-=-=-=-=--=--=-=-=-=-=-=-=-=-=-=-=--=-=-=-=-=-=-=--*/
+#modalidades {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /*4 colunas iguais*/
+  background-color: #ff7402;
+  height: 1600px;
+  overflow: hidden;
+  background-color: #222;
+  display: flex;
+  flex-direction: column;
+}
+
+.modalidades-img {
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+
+.fundo-modalidades {
+  width: 100%;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: rgb(255, 255, 255);
+  background-color: #222222ae;
+}
+
+.fundo-modalidades h4 {
+  font-size: 32pt;
+  font-family: "Roboto";
+}
+
+.fundo-modalidades p {
+  font-size: 14pt;
+  margin-top: 20px;
+  font-family: "DM";
+}
+
+.fundo-modalidades button {
+  width: 120px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #1111117c;
+  border: 2px solid #ccc;
+  color: white;
+  margin-top: 10px;
+
+  transition: 0.3s ease;
+}
+
+.fundo-modalidades button:hover {
+  background-color: #111111cb;
+}
+
+#img-pilates {
+  background-size: cover;
+  background-position: center;
+}
+
+#img-spinning {
+  background-size: cover;
+  background-position: center;
+}
+
+#img-cross-training {
+  background-image: url("spinning.jpg");
+  background-size: cover;
+  background-position: center top;
+}
+
+/*Estilização section ESTRUTURA =--=---=-=-=-=--=--=-=-=-=--=-=-=-=-=-=-=-==-=*/
+.container-estrutura {
+  background-color: #333333cc;
+  height: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.container-estrutura h2 {
+  text-align: center;
+  font-size: 30pt;
+  margin-top: 30px;
+  margin-right: 12px;
+  background: linear-gradient(90deg, #f6f6f6, #f09819, #ff7402);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: "Roboto";
+}
+
+.estrutura {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(34deg, #111, #333, #555);
+  width: 97%;
+  margin: 12px 6px;
+  border-radius: 10px;
+}
+
+.caracteristicas img {
+  width: 450px;
+  margin-top: 30px;
+  margin-left: 20px;
+  border-radius: 5px;
+}
+
+.container-caracteristicas {
+  display: flex;
+  flex-direction: row;
+  width: 90%;
+}
+
+.container-caracteristicas p {
+  height: 20px;
+  margin-top: 50px;
+  margin-left: 20px;
+  color: white;
+  font-size: 13pt;
+  font-family: "DM-ext";
+}
+
+.invertido {
+  display: flex;
+  justify-content: end;
+}
+
+.invertido p {
+  color: white;
+  font-size: 13pt;
+  font-family: "DM-ext";
+}
+
+#espaco-exc img {
+  width: 600px;
+  margin-right: 20px;
+}
+
+#espaco-exc p {
+  margin-top: 50px;
+  margin-left: 50px;
+}
+
+#img-salas {
+  margin-bottom: 20px;
+}
+
+/*estilo PLANOS --=-=-=-=-==-=-=-=-=-=-=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-==-=-=-=-=-=-=-=-=*/
+#section_fundo {
+  background-color: #222;
+  height: 670px;
+}
+
+#title-plans {
+  text-align: center;
+  padding-top: 30px;
+}
+
+#title-plans h3 {
+  font-size: 25pt;
+  color: white;
+  font-family: "Roboto";
+  background: linear-gradient(268deg, #f6f6f6, #f09819, #ff7402);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.planos {
+  display: flex;
+  justify-content: space-around;
+}
+
+.card_planos {
+  width: 400px;
+  height: 455px;
+  margin-top: 50px;
+  border: 2px solid #ff7402;
+  border-radius: 5px;
+  padding: 10px;
+  color: white;
+  background-color: #2f2f2f;
+
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+}
+
+.card_planos p,
+.card_planos h3 {
+  padding: 5px;
+}
+
+.card_planos h2 {
+  text-align: center;
+  padding: 5px;
+  color: white;
+  font-family: "Roboto";
+  font-family: "DM";
+}
+
+.card_planos p {
+  font-family: "DM";
+  font-size: 10pt;
+}
+
+.card_planos h3,
+h1 {
+  text-align: center;
+  font-family: "DM";
+}
+
+.card_planos h3 {
+  margin-top: 20px;
+}
+
+.card_planos h1 {
+  font-size: 30pt;
+  margin-right: 12px;
+  background: linear-gradient(
+    170deg,
+    #ffffff,
+    hsl(54, 96%, 48%),
+    #fbb621,
+    #f09819
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card_planos span {
+  font-size: 9pt;
+  margin-left: 80px;
+  font-family: "DM-ext";
+  text-align: center;
+}
+
+.card_planos button {
+  margin-top: 30px;
+  margin-left: 80px;
+  width: 200px;
+  height: 40px;
+  border-radius: 2px;
+  border: 1px solid #ffffff;
+  background: linear-gradient(90deg, #f9c018, #fbb621, #f09819);
+  font-family: "DM";
+  font-size: 12pt;
+}
+
+.card_planos:hover {
+  transform: scale(1.01);
+  box-shadow: 0px 0px 20px rgba(255, 116, 2, 0.6); /* brilho suave */
+}
+
+.imgs-redes {
+  display: flex;
+  justify-content: center;
+}
+
+.imgs-redes img {
+  width: 20px;
+  margin: 5px;
+}
+
+.nao-incluso{
+  text-decoration: line-through;
+}
+
+/*estilo Rodape -=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=-=-=-=-=-*/
+.container-rodape {
+  background-color: #444;
+  height: 250px;
+}
+
+.container-rodape h2 {
+  text-align: center;
+  padding-top: 20px;
+  font-family: "DM";
+  font-size: 23pt;
+  background: linear-gradient(90deg, #f6f6f6, #f09819, #ff7402);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.container-info-rodape {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.rodape {
+  margin-left: 50px;
+}
+
+.rodape h4 {
+  padding-bottom: 5px;
+  font-size: 22pt;
+  font-family: "DM";
+}
+
+.rodape p {
+  padding: 3px;
+  color: rgb(238, 235, 235);
+  font-family: "DM-ext";
+}
+
+.rodape-info {
+  margin-left: 50px;
+}
+
+.rodape-info h4 {
+  font-size: 22pt;
+  font-family: "DM";
+}
+
+.rodape-info p {
+  padding: 3px;
+  color: rgb(238, 235, 235);
+  font-family: "DM-ext";
+}
+
+.encontre-nos {
+  margin-left: 50px;
+}
+
+.encontre-nos h4 {
+  font-size: 22pt;
+  font-family: "DM";
+}
+
+.encontre-nos button {
+  background-color: #ffffff00;
+  border: 2px solid #ff7402;
+  color: rgb(238, 235, 235);
+  border-radius: 20px;
+  height: 30px;
+  width: 160px;
+  margin-top: 10px;
+  font-family: "DM-ext";
+}
